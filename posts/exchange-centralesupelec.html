@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One year at CentraleSupélec — Shuen Yang</title>
+<meta name="description" content="Exchange report: one year at CentraleSupélec, France. Courses, CubeSat ADCS project, campus life, and advice for future students.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%2317607b' stroke-width='2'%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Cpath d='M24 4v10M24 34v10M4 24h10M34 24h10'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='3' fill='%2317607b'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root,html[data-theme="light"]{
+    --bg:#f5f6f7;--surface:#ffffff;--ink:#16191f;--muted:#5c6672;--faint:#8b95a1;
+    --line:#dfe3e7;--accent:#17607b;--accent-soft:#e2edf1;--sidebar-w:16rem;
+  }
+  @media(prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1116;--surface:#141922;--ink:#e7ebef;--muted:#97a1af;--faint:#69737f;
+      --line:#232b36;--accent:#63b4cd;--accent-soft:#16303a;
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:#0e1116;--surface:#141922;--ink:#e7ebef;--muted:#97a1af;--faint:#69737f;
+    --line:#232b36;--accent:#63b4cd;--accent-soft:#16303a;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+  a{color:var(--accent);text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .page{display:flex;min-height:100vh}
+  .sidebar{position:sticky;top:0;width:var(--sidebar-w);flex:0 0 var(--sidebar-w);height:100vh;
+    padding:clamp(2.5rem,6vw,4rem) 1.6rem 2rem;display:flex;flex-direction:column;
+    border-right:1px solid var(--line);overflow-y:auto;}
+  .sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
+  .sidebar h1{font-size:1.25rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 .25rem}
+  .sidebar .role{color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;margin:0 0 .15rem;line-height:1.5}
+  .sidebar .loc{color:var(--faint);font-size:.82rem;margin:0}
+  .sidebar nav{margin-top:2rem;display:flex;flex-direction:column;gap:.15rem}
+  .sidebar nav a{color:var(--muted);font-size:.92rem;padding:.45rem .7rem;border-radius:5px;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-soft);color:var(--ink);text-decoration:none}
+  .sidebar-footer{margin-top:auto;padding-top:1.6rem;display:flex;flex-direction:column;gap:.55rem;font-size:.82rem}
+  .sidebar-footer a{color:var(--faint)}
+  .sidebar-footer a:hover{color:var(--accent)}
+
+  .theme-toggle{appearance:none;-webkit-appearance:none;background:none;border:1px solid var(--line);color:var(--faint);
+    width:2rem;height:2rem;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    padding:0;margin-top:.8rem;transition:border-color .15s,color .15s;}
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle svg{width:16px;height:16px}
+  .theme-toggle .icon-moon{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
+  @media(prefers-color-scheme:dark){
+    html:not([data-theme]) .theme-toggle .icon-sun{display:none}
+    html:not([data-theme]) .theme-toggle .icon-moon{display:block}
+  }
+
+  .content{flex:1 1 0;min-width:0;max-width:44rem;padding:clamp(2.5rem,6vw,4rem) clamp(1.4rem,4vw,3.5rem) 5rem}
+
+  .back{display:inline-block;margin-bottom:2rem;color:var(--muted);font-size:.9rem}
+  .back:hover{color:var(--accent)}
+
+  .post-header{margin-bottom:2.2rem}
+  .post-header h2{font-size:clamp(1.4rem,4vw,1.8rem);font-weight:600;line-height:1.25;margin:0 0 .4rem}
+  .post-header .meta{color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem}
+  .post-header .dek{color:var(--muted);font-size:1rem;margin:.6rem 0 0}
+
+  .post-content p{margin:0 0 1rem;max-width:36rem}
+  .post-content p:last-child{margin-bottom:0}
+  .post-content code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em;background:var(--accent-soft);padding:.08em .35em;border-radius:2px}
+
+  .reticle .ring{stroke-dasharray:101;stroke-dashoffset:0;animation:draw 1s .15s ease-out backwards}
+  .reticle .cross{opacity:1;animation:fade .8s .5s ease-out backwards}
+  .reticle .dot{transform:translate(0,0);opacity:1;transform-origin:center;animation:lock 1s .35s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes draw{from{stroke-dashoffset:101}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes lock{from{transform:translate(7px,-6px);opacity:0}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  @media(max-width:52rem){
+    .page{flex-direction:column}
+    .sidebar{position:relative;width:100%;flex:0 0 auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:1.6rem 1.4rem 1.2rem}
+    .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:.3rem .1rem;margin-top:1.2rem}
+    .sidebar nav a{padding:.35rem .6rem;font-size:.85rem}
+    .sidebar-footer{flex-direction:row;gap:1rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+    .content{padding:2rem 1.4rem 4rem}
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <aside class="sidebar">
+    <svg class="logo reticle" viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+        <circle class="ring" cx="24" cy="24" r="16"></circle>
+        <path class="cross" d="M24 3v9M24 36v9M3 24h9M36 24h9"></path>
+      </g>
+      <circle class="dot" cx="24" cy="24" r="3" fill="var(--accent)"></circle>
+    </svg>
+    <h1>Shuen Yang</h1>
+    <p class="role">GNC Engineer &middot; ODYSSEUS Space</p>
+    <p class="loc">She/Her &middot; Luxembourg</p>
+    <nav>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work">Experience</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../matlab.html">MATLAB Contest</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../CV_Shuen_Yang.pdf" target="_blank">CV (PDF)</a>
+      <a href="../contact.html">Contact</a>
+      <a href="https://www.linkedin.com/in/yangys" rel="me">LinkedIn</a>
+      <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <a class="back" href="../index.html#writing">&larr; All posts</a>
+
+    <div class="post-header">
+      <h2>One year at CentraleSup&eacute;lec &mdash; exchange report</h2>
+      <span class="meta">2025 &middot; Traditional Chinese</span>
+      <p class="dek">A full account of academic exchange in France: courses, CubeSat projects, campus life, and advice for future students.</p>
+    </div>
+
+    <div class="post-content">
+      <p>出國交換研修心得 &mdash; 法國 CentraleSup&eacute;lec 交換經驗分享</p>
+
+      <p>2024 年秋季至 2025 年夏季，我有幸到法國中央理工電力學院
+      CentraleSup&eacute;lec 交換，在法國生活與學習將近一年。這段期間對我來說是一段深刻的人生經歷，拓展了專業知識與國際視野。</p>
+
+      <p><strong>學校簡介</strong> &mdash;
+      CentraleSup&eacute;lec 於 2015 年由兩所法國著名的工程師學院：中央理工學院
+      Centrale Paris 與高等電力學院 Sup&eacute;lec 合併而成。學校採用三年制工程師教育體系，學生在前兩年接受通才培養，涵蓋廣泛的理工科基礎知識。通常在第三年學生會開始選擇專業方向深化學習，並進行半年以上的實習。</p>
+
+      <p>在法國，高中畢業生最想進入的前三名的工程師學院分別是 Polytechnique、
+      CentraleSup&eacute;lec 和 Mines Paris，學生大多是經過兩年預備班（classes
+      pr&eacute;paratoires，簡稱 pr&eacute;pa）的激烈準備後考試入學，程度普遍很強。不過，他們不一定是最用功的一群。因為入學競爭已經非常辛苦，進來之後相對放鬆，課業對他們來說多半不算太難。</p>
+
+      <p>相對來說，他們花很多時間在社團、學生組織，還有各式各樣的 soir&eacute;e（派對）上。某方面跟台大的氛圍有點像，有些人不太上課，但還是能靠聰明和經驗通過考試。不過還是有不少課真的不簡單，特別是當班上幾乎全是法國學生時，對語言和數理程度的要求會讓人更有壓力，選到這類型的課真的要有心理準備。</p>
+
+      <p><strong>課程與學術經驗</strong></p>
+
+      <p><strong>選課套餐</strong> &mdash;
+      CentraleSup&eacute;lec 的選課制度與臺灣的方式相當不同。這裡不像一般學校可以自己安排時段與課表，而是在固定的時間點會開放一堂課，學生可以從中選擇自己喜歡的模組參加。由於學校採用 generalist（通才型）教育，前兩年沒有明確的科系區分，要到第三年才開始進行專業方向的分類，因此我們作為交換學生在二年級，不適用分流制度可以選擇任何專業，有興趣跨出舒適圈的同學，可以把握這個機會嘗試不同領域的課程或專案。</p>
+
+      <p>課程安排相當彈性，也較為集中。有時候會有一整週密集課程的安排，例如我曾修過一堂名為 &ldquo;Bridge Building Challenge&rdquo; 的課程，在短短一週內完成材料分析、繪圖設計、模型製作到最終測試，有挑戰性也充滿成就感。總之 CS 的課表不像臺灣有固定星期幾上什麼課，而是每週的課表都可能不同。學生通常要透過學校的 App 查詢每週的課程內容與教室地點。一開始需要一點時間適應，但漸漸就會習慣這種節奏。</p>
+
+      <p><strong>BDI 新生書院</strong> &mdash;
+      CS 的國際學生會 Bureau des Internationaux（簡稱 BDI）對國際學生非常照顧。他們會安排各式活動，例如巴黎一日遊、生活用品團購、每年製作生活指南等，還有專為國際生舉辦的 soir&eacute;e，整體氣氛非常友善與包容。雖然來自不同文化，但彼此交流沒有太多隔閡，有 BDI 的幫助，讓我們在法國的生活多了許多溫暖與歸屬感。</p>
+
+      <p><strong>P&ocirc;le Projet</strong> &mdash;
+      在 CentraleSup&eacute;lec 的課程安排與臺灣的教育模式有所不同。課堂上強調實作操作與小組討論，老師們非常重視學生的參與與批判性思考能力。學校也安排與職涯發展相關的工作坊，協助學生培養專案管理能力、撰寫履歷與面試技巧等實用技能。</p>
+
+      <p>從一年級下學期開始，學生便會開始參與實務導向的課程，並可根據興趣選擇不同任務主題。到了二年級下學期，實務課程的比重更高，約占整學期學分（ECTS）的三分之一。我選擇參與的是一項立方衛星任務設計課程，負責開發一顆 12U 立方衛星的姿態控制子系統。在這個過程中與來自不同國家的同學密切合作，除了技術挑戰外，也體會到跨文化溝通與團隊協作的重要性。</p>
+
+      <p>學期結束後，我很幸運地獲得計畫負責教授邀請，留在實驗室參與暑期實習，繼續延伸學期間未完成的項目。雖然這段實習並不屬於原本的交換計畫，但這兩個月的延伸學習經驗非常珍貴，也讓我有機會更深入參與研究團隊的工作。我想分享的是，在交換期間其實會出現許多意想不到的機會，只要勇於主動爭取，就可能開啟更多的可能性。</p>
+
+      <p><strong>住宿與生活</strong></p>
+
+      <p><strong>學校位置</strong> &mdash;
+      學校位於 Gif-sur-Yvette 校區的學生宿舍，雖然離巴黎市區有段距離，但搭乘 RER 火車通勤相當方便。另外 2026 年預計會有新的 Metro 開通，直接連接校區與 RER，未來的學弟妹可以快速到巴黎。</p>
+
+      <p><strong>學校宿舍</strong> &mdash;
+      CS 的宿舍並不隸屬於法國常見的 Crous 宿舍系統，而是與名為 C&eacute;sal 的機構簽約管理校內宿舍。結至今年學校都有保障交換學生的住宿權益，這對國際生來說是一大福音。校園附近有一家超市，基本生活需求不成問題，但生活圈較小，時間久了難免會覺得有些無聊。</p>
+
+      <p>宿舍的選擇方面，有些小眉角值得分享：Rez 2 是一棟多人共住的宿舍區域，也是學生們聚會與排隊參加活動的熱門地點。如果你希望每週至少有四天能安靜唸書或好好休息，建議避開 residence 1 和 2。相比之下，其他區域的單人房會比較適合追求生活品質與安寧的同學。</p>
+
+      <p><strong>法國人的生活習慣</strong> &mdash;
+      在法國生活，會漸漸體會到一些生活禮儀與文化差異。例如，進門時習慣上都會向在場的人說「Bonjour/早安」、「Bonsoir/晚上好」，離開時說「Au revoir/再見」或「Bon journ&eacute;e/祝您有美好的一天」，這被視為一種基本禮貌。</p>
+
+      <p>另一個讓人印象深刻的習慣是「幫後面的人開門」。不管是宿舍或建築物入口，許多法國人會下意識地幫後方的人拉住門。在用餐場合中，如果有人提議敬酒，大家會彼此舉杯、互看對方眼睛說 Sant&eacute;!（乾杯）。眼神交流是這個儀式中不可或缺的一部分，據說若不對視還會開玩笑說會帶來「七年壞運」！</p>
+
+      <p><strong>社團活動與文化交流</strong> &mdash;
+      CentraleSup&eacute;lec 有一項特別的規定：學生必須參加一項體育校隊，或修習一周一次的體育課。雖然交換學生不強制修體育，但這其實是一個非常好的機會，可以認識當地學生，並透過運動建立更自然的連結。</p>
+
+      <p>許多體育項目在週末會有各校舉辦的比賽，遍布法國甚至歐洲各地。這些比賽雖名為競賽，實際上更像是結合運動與社交的盛會，晚上的派對才是學生最期待的部分。此外，在這類活動中常見一種叫作 staffing 的文化，也就是擔任活動志工或工作人員，負責場地協助、飲品發放等雜務。作為回報通常可以免費入場、參加派對。</p>
+
+      <p>法國許多高等教育機構都會將週四下午保留給體育活動或校際比賽，這段時間不安排課程。也因此，如果你加入校隊，還有機會與其他學校的學生在比賽或聯合訓練中互動，拓展人脈與交流圈。</p>
+
+      <p>我也加入了當地的體育俱樂部，參加全國性的比賽，藉此有機會造訪法國各地的城市與小鎮。這段經歷讓我認識了來自各種職業背景、年齡相仿的法國朋友，並在實際交流中快速提升法語能力。運動不只是生活的一部分，更成為我深入理解法國文化、建立友誼的重要途徑。</p>
+
+      <p><strong>經費與支出</strong></p>
+
+      <p><strong>住宿</strong> &mdash;
+      此區的學生宿舍月租費大約介於 350 至 600 歐元之間，視房型與設施而定。不過，如果成功申請到法國政府提供的租屋補助（APL，也常被稱為 CAF），通常可以獲得約 40% 的房租補助，對學生來說是一筆不小的幫助。</p>
+
+      <p><strong>交通</strong> &mdash;
+      從學校所在的 Gif-sur-Yvette 搭乘 RER 火車前往巴黎市區，單程票價為 4.50 歐元（2025 年 6 月票價），來回一天的交通費約 9 歐元。如果你經常往返巴黎，建議可以考慮購買 Navigo 年票，學生價格為 392.30 歐元，涵蓋整個大巴黎 &Icirc;le-de-France 地區，可自由搭乘地鐵、RER、電車與公車等交通工具。</p>
+
+      <p><strong>飲食與物價</strong> &mdash;
+      相較於臺灣，法國的物價確實偏高，不過自行下廚還是能吃得健康又不至於太傷荷包。學校有提供學生餐廳（RU），一餐只需 3.3 歐，CP 值很高，但僅在平日開放，中午與晚餐時段供應，假日則需自行解決。</p>
+
+      <p><strong>給未來交換生的建議</strong></p>
+
+      <p><strong>1. 語言準備</strong> &mdash;
+      如果被分配到二年級的課程，上半學期很可能會遇到法語授課的課程，這是多數交換生無法避免的情況，因此建議要有心理準備。到了下半學期，由於國際交換生比例大幅提升，課程多以英文授課為主，相對友善許多。不過，無論課堂語言如何，在日常生活中使用法文的機會仍然非常多。許多法國人對英文的掌握有限，若你願意嘗試以法語開口交談，他們通常會變得更加友善與樂於協助。建議在出發前就先學習一些基礎法語。</p>
+
+      <p><strong>2. 建立連結</strong> &mdash;
+      CS 的強項不在於課程本身的內容或教學品質，而是其強大的校友網絡、企業連結與來自全法各地的優秀學生。建議善用這個環境，積極參與學校舉辦的就業博覽會、企業參訪、講座與職涯相關活動。即便你沒有留在法國工作的打算，這些活動仍可能帶來意想不到的收穫，也能幫助你理解歐洲的產業脈絡與職涯機會。</p>
+
+      <p><strong>3. 社交活動</strong> &mdash;
+      課業不算繁重，但主動參與才會有豐富的體驗。學校有許多社團、運動校隊、國際學生活動與派對，都是認識朋友與融入生活的好機會。特別推薦的是學校的國際學生 mentorship program。我就是透過這個計畫認識了我在當地的「叔叔阿姨」，他們會帶著我們參加各種活動、走訪巴黎，也分享很多在地文化與生活智慧。</p>
+
+      <p><strong>結語</strong> &mdash;
+      出國交換不只是換個學校上課，更是走進另一個社會、文化與價值觀之中。在 CentraleSup&eacute;lec 的一年，不只是學術成長的養分，更讓我看見了自己面對世界的樣子。希望未來有更多臺大學弟妹願意踏出舒適圈，去感受世界的廣闊與多樣。</p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var btn=document.querySelector('.theme-toggle'),html=document.documentElement,
+      stored=localStorage.getItem('theme');
+  if(stored) html.setAttribute('data-theme',stored);
+  btn.addEventListener('click',function(){
+    var c=html.getAttribute('data-theme'),isDark;
+    if(c){isDark=c==='dark'}else{isDark=window.matchMedia('(prefers-color-scheme:dark)').matches}
+    var next=isDark?'light':'dark';
+    html.setAttribute('data-theme',next);localStorage.setItem('theme',next);
+  });
+})();
+</script>
+</body>
+</html>

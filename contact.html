@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<meta name="description" content="Send Shuen Yang a message.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%232557d6' stroke-width='2'%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Cpath d='M24 4v10M24 34v10M4 24h10M34 24h10'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='3' fill='%232557d6'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root,html[data-theme="light"]{
+    --bg:      #f5f6f7;
+    --surface: #ffffff;
+    --ink:     #16191f;
+    --muted:   #5c6672;
+    --faint:   #8b95a1;
+    --line:    #dfe3e7;
+    --accent:  #2557d6;
+    --accent-soft:#e6edfb;
+    --on-accent:#ffffff;
+    --sidebar-w: 16rem;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:      #0e1116;
+      --surface: #141922;
+      --ink:     #e7ebef;
+      --muted:   #97a1af;
+      --faint:   #69737f;
+      --line:    #232b36;
+      --accent:  #7aa2ff;
+      --accent-soft:#18223d;
+      --on-accent:#0e1116;
+    }
+  }
+  html[data-theme="dark"]{
+    --bg:      #0e1116;
+    --surface: #141922;
+    --ink:     #e7ebef;
+    --muted:   #97a1af;
+    --faint:   #69737f;
+    --line:    #232b36;
+    --accent:  #7aa2ff;
+    --accent-soft:#18223d;
+    --on-accent:#0e1116;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+
+  a{color:var(--accent);text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* ---- layout: sidebar + main ----------------------------------------- */
+  .page{display:flex;min-height:100vh}
+
+  .sidebar{
+    position:sticky;top:0;
+    width:var(--sidebar-w);flex:0 0 var(--sidebar-w);
+    height:100vh;
+    padding:clamp(2.5rem,6vw,4rem) 1.6rem 2rem;
+    display:flex;flex-direction:column;
+    border-right:1px solid var(--line);
+    overflow-y:auto;
+  }
+
+  .sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
+
+  .sidebar h1{
+    font-size:1.25rem;
+    line-height:1.2;
+    font-weight:600;
+    letter-spacing:-.01em;
+    margin:0 0 .25rem;
+  }
+  .sidebar .role{
+    color:var(--muted);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+    font-size:.75rem;
+    margin:0 0 .15rem;
+    line-height:1.5;
+  }
+  .sidebar .loc{
+    color:var(--faint);
+    font-size:.82rem;
+    margin:0;
+  }
+
+  .sidebar nav{
+    margin-top:2rem;
+    display:flex;flex-direction:column;gap:.15rem;
+  }
+  .sidebar nav a{
+    color:var(--muted);
+    font-size:.92rem;
+    padding:.45rem .7rem;
+    border-radius:5px;
+    transition:background .15s,color .15s;
+  }
+  .sidebar nav a[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
+  .sidebar nav a:hover{
+    background:var(--accent-soft);
+    color:var(--ink);
+    text-decoration:none;
+  }
+
+  .sidebar-footer{
+    margin-top:auto;
+    padding-top:1.6rem;
+    display:flex;flex-direction:column;gap:.55rem;
+    font-size:.82rem;
+  }
+  .sidebar-footer{align-items:flex-start}
+  .sidebar-footer a{
+    display:inline-block;
+    padding:.3rem .85rem;
+    border:1px solid var(--line);border-radius:999px;
+    background:var(--surface);color:var(--ink);
+    line-height:1.4;
+    transition:border-color .15s,color .15s;
+  }
+  .sidebar-footer a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  /* ---- theme toggle --------------------------------------------------- */
+  .theme-toggle{
+    appearance:none;-webkit-appearance:none;
+    background:none;border:1px solid var(--line);
+    color:var(--faint);
+    width:2rem;height:2rem;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    padding:0;margin-top:.8rem;
+    transition:border-color .15s,color .15s;
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle svg{width:16px;height:16px}
+  .theme-toggle .icon-moon{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
+  /* when using system preference (no data-theme), show based on media query */
+  @media (prefers-color-scheme: dark){
+    html:not([data-theme]) .theme-toggle .icon-sun{display:none}
+    html:not([data-theme]) .theme-toggle .icon-moon{display:block}
+  }
+
+  /* ---- main content --------------------------------------------------- */
+  .content{
+    flex:1 1 0;
+    min-width:0;
+    padding:clamp(2.5rem,6vw,4rem) clamp(1.4rem,4vw,3.5rem) 5rem;
+  }
+  .content > *{
+    max-width:40rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* ---- intro block at top of content ---------------------------------- */
+  .intro{margin-bottom:3rem}
+  .intro p{margin:0 0 .7rem;max-width:36rem;font-size:1.05rem}
+  .intro p:last-child{margin-bottom:0}
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.2rem 0 0;padding:0;max-width:36rem}
+  .tags li{font-size:.84rem;padding:.2rem .65rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+
+  /* ---- background summary --------------------------------------------- */
+  ul.plain{margin:0;padding-left:1.1em;max-width:36rem}
+  ul.plain li{margin-bottom:.35rem}
+  ul.plain li::marker{color:var(--faint)}
+
+  /* ---- footer --------------------------------------------------------- */
+  .site-footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--faint);font-size:.82rem}
+
+  /* ---- sections ------------------------------------------------------- */
+  section{margin-top:3.2rem}
+  section h2{
+    font-size:1.05rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.06em;
+    color:var(--faint);
+    margin:0 0 1.2rem;
+  }
+
+  /* ---- writing (post list) --------------------------------------------- */
+  .post-list{list-style:none;margin:0;padding:0}
+  .post-item{border-bottom:1px solid var(--line);padding:1rem 0}
+  .post-item:last-child{border-bottom:0}
+  .post-item a{display:grid;grid-template-columns:1fr auto;gap:.1rem .9rem;align-items:baseline;color:inherit;text-decoration:none}
+  .post-item a:hover .post-title{color:var(--accent)}
+  .post-title{grid-column:1;font-weight:600;font-size:1rem;transition:color .15s}
+  .post-date{grid-column:2;color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.76rem;white-space:nowrap}
+  .post-dek{grid-column:1 / 3;margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
+
+  /* ---- work list ------------------------------------------------------ */
+  .work{list-style:none;margin:0;padding:0}
+  .work li{padding:1rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:5.5rem 1fr;gap:.1rem 1rem}
+  .work li:last-child{border-bottom:0}
+  .work .yr{color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;padding-top:.18rem}
+  .work h3{grid-column:2;margin:0;font-size:.98rem;font-weight:600}
+  .work p{grid-column:2;margin:.25rem 0 0;color:var(--muted);font-size:.92rem}
+
+  /* ---- about ---------------------------------------------------------- */
+  .about p{margin:0 0 .9rem;max-width:36rem}
+  .about p:last-child{margin-bottom:0}
+
+  /* language toggle */
+  .lang-toggle{
+    display:inline-flex;gap:0;border:1px solid var(--line);border-radius:4px;
+    overflow:hidden;font-size:.78rem;margin-left:.8rem;vertical-align:middle;
+  }
+  .lang-toggle button{
+    appearance:none;-webkit-appearance:none;background:none;border:none;
+    padding:.25rem .6rem;cursor:pointer;color:var(--muted);
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;
+    transition:background .15s,color .15s;
+  }
+  .lang-toggle button.active{background:var(--accent);color:var(--on-accent)}
+  .lang-toggle button:not(.active):hover{background:var(--accent-soft);color:var(--ink)}
+  .about-zh{display:none}
+  .about.show-zh .about-en{display:none}
+  .about.show-zh .about-zh{display:block}
+
+  /* ---- reticle animation ---------------------------------------------- */
+  .reticle .ring{stroke-dasharray:101;stroke-dashoffset:0;animation:draw 1s .15s ease-out backwards}
+  .reticle .cross{opacity:1;animation:fade .8s .5s ease-out backwards}
+  .reticle .dot{transform:translate(0,0);opacity:1;transform-origin:center;animation:lock 1s .35s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes draw{from{stroke-dashoffset:101}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes lock{from{transform:translate(7px,-6px);opacity:0}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+
+  /* ---- mobile: sidebar collapses to top bar --------------------------- */
+  .mobile-header{display:none}
+
+  @media (max-width:52rem){
+    .page{flex-direction:column}
+    .sidebar{
+      position:relative;
+      width:100%;flex:0 0 auto;
+      height:auto;
+      border-right:0;border-bottom:1px solid var(--line);
+      padding:1.6rem 1.4rem 1.2rem;
+    }
+    .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:.3rem .1rem;margin-top:1.2rem}
+    .sidebar nav a{padding:.35rem .6rem;font-size:.85rem}
+    .sidebar-footer{
+      flex-direction:row;flex-wrap:wrap;align-items:center;gap:.5rem;
+      margin-top:1.2rem;padding-top:1rem;
+      border-top:1px solid var(--line);
+    }
+    .content{padding:2rem 1.4rem 4rem}
+    .work li{grid-template-columns:1fr}
+    .work h3,.work p{grid-column:1}
+    .work .yr{padding-top:0}
+  }
+  .lede-links{font-size:.92rem !important;color:var(--muted)}
+  .note{color:var(--faint);font-size:.85rem;margin-top:1.2rem}
+  /* ---- contact form ------------------------------------------------- */
+  .contact-form{display:grid;gap:1rem;max-width:34rem;margin-top:1.6rem}
+  .contact-form label{display:grid;gap:.35rem;font-size:.88rem;font-weight:500}
+  .contact-form .opt{color:var(--faint);font-weight:400}
+  .contact-form input,.contact-form textarea{
+    font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);border-radius:6px;padding:.6rem .75rem;width:100%;
+    transition:border-color .15s}
+  .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent)}
+  .contact-form textarea{min-height:10rem;resize:vertical}
+  .contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .contact-form button{
+    justify-self:start;font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;
+    background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.55rem 1.4rem}
+  .contact-form button:disabled{opacity:.6;cursor:default}
+  .form-status{font-size:.9rem;margin:0;min-height:1.4em}
+  .form-status.ok{color:var(--accent)}
+  .form-status.err{color:#c2410c}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- ================= sidebar ================= -->
+  <aside class="sidebar">
+    <svg class="logo reticle" viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+        <circle class="ring" cx="24" cy="24" r="16"></circle>
+        <path class="cross" d="M24 3v9M24 36v9M3 24h9M36 24h9"></path>
+      </g>
+      <circle class="dot" cx="24" cy="24" r="3" fill="var(--accent)"></circle>
+    </svg>
+
+    <h1><a href="index.html" style="color:inherit">Shuen Yang</a></h1>
+    <p class="role">GNC Engineer · ODYSSEUS Space</p>
+    <p class="loc">She/Her · Luxembourg</p>
+
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Experience</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#writing">Writing</a>
+      <a href="matlab.html">MATLAB Contest</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="CV_Shuen_Yang.pdf" target="_blank">CV (PDF)</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="https://www.linkedin.com/in/yangys" rel="me">LinkedIn</a>
+      <a href="https://github.com/shuenyang" rel="me">GitHub</a>
+      <a href="https://www.mathworks.com/matlabcentral/profile/authors/43102866" rel="me">MATLAB Central</a>
+      <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= main content ================= -->
+  <main class="content">
+
+    <section id="contact" style="margin-top:0">
+      <h2>Contact</h2>
+      <div class="intro">
+        <p>Questions about GNC, laser-comm pointing, the MATLAB games, or studying abroad &mdash;
+        send a note here and it lands in my inbox. I&rsquo;ll reply from my own address.</p>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <label>Name
+          <input type="text" name="name" autocomplete="name" required maxlength="120">
+        </label>
+        <label>Your email
+          <input type="email" name="email" autocomplete="email" required maxlength="200">
+        </label>
+        <label>Subject <span class="opt">(optional)</span>
+          <input type="text" name="_subject" maxlength="200">
+        </label>
+        <label>Message
+          <textarea name="message" required maxlength="5000"></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">Leave this empty
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </label>
+        <button type="submit">Send message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer class="site-footer">&copy; 2026 Shuen Yang</footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var btn = document.querySelector('.theme-toggle');
+  var html = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch(e) {}
+  if(stored) html.setAttribute('data-theme', stored);
+
+  btn.addEventListener('click', function(){
+    var current = html.getAttribute('data-theme');
+    var isDark;
+    if(current){
+      isDark = current === 'dark';
+    } else {
+      isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    var next = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+  });
+
+  // About section language toggle
+  var langBtns = document.querySelectorAll('.lang-btn');
+  var aboutSection = document.querySelector('#about');
+  if(!aboutSection) langBtns = [];
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      langBtns.forEach(function(x){ x.classList.remove('active') });
+      b.classList.add('active');
+      if(b.getAttribute('data-lang') === 'zh'){
+        aboutSection.classList.add('show-zh');
+      } else {
+        aboutSection.classList.remove('show-zh');
+      }
+    });
+  });
+  // Contact form -> Formspree (replace the ID below with your own form ID)
+  var FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+  var form = document.getElementById('contact-form');
+  var status = form.querySelector('.form-status');
+  var send = form.querySelector('button');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    status.className = 'form-status';
+    if(!form.checkValidity()){
+      status.textContent = 'Please fill in your name, a valid email, and a message.';
+      status.classList.add('err');
+      return;
+    }
+    send.disabled = true;
+    status.textContent = 'Sending…';
+    fetch(FORM_ENDPOINT, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+      .then(function(r){
+        if(!r.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Thanks — your message was sent.';
+        status.classList.add('ok');
+      })
+      .catch(function(){
+        status.textContent = 'Sorry, that didn’t go through. Please try again later or reach me on LinkedIn.';
+        status.classList.add('err');
+      })
+      .then(function(){ send.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
