@@ -1,103 +1,545 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shuen Yang</title>
-  <meta name="description" content="Shuen Yang, GNC engineer working on pointing, acquisition and tracking control for space laser communication terminals.">
-  <style>
-    :root {
-      --bg: #fbfbf9;
-      --fg: #1c1d1f;
-      --muted: #5f636b;
-      --line: #e3e3de;
-      --accent: #2557d6;
-      --card: #ffffff;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuen Yang</title>
+<meta name="description" content="Shuen Yang, GNC engineer working on pointing, acquisition and tracking control for space laser communication terminals.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%232557d6' stroke-width='2'%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Cpath d='M24 4v10M24 34v10M4 24h10M34 24h10'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='3' fill='%232557d6'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root,html[data-theme="light"]{
+    --bg:      #f5f6f7;
+    --surface: #ffffff;
+    --ink:     #16191f;
+    --muted:   #5c6672;
+    --faint:   #8b95a1;
+    --line:    #dfe3e7;
+    --accent:  #2557d6;
+    --accent-soft:#e6edfb;
+    --on-accent:#ffffff;
+    --sidebar-w: 16rem;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:      #0e1116;
+      --surface: #141922;
+      --ink:     #e7ebef;
+      --muted:   #97a1af;
+      --faint:   #69737f;
+      --line:    #232b36;
+      --accent:  #7aa2ff;
+      --accent-soft:#18223d;
+      --on-accent:#0e1116;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111214;
-        --fg: #e8e8e6;
-        --muted: #9a9ea6;
-        --line: #2a2c30;
-        --accent: #7aa2ff;
-        --card: #17181b;
-      }
+  }
+  html[data-theme="dark"]{
+    --bg:      #0e1116;
+    --surface: #141922;
+    --ink:     #e7ebef;
+    --muted:   #97a1af;
+    --faint:   #69737f;
+    --line:    #232b36;
+    --accent:  #7aa2ff;
+    --accent-soft:#18223d;
+    --on-accent:#0e1116;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+
+  a{color:var(--accent);text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* ---- layout: sidebar + main ----------------------------------------- */
+  .page{display:flex;min-height:100vh}
+
+  .sidebar{
+    position:sticky;top:0;
+    width:var(--sidebar-w);flex:0 0 var(--sidebar-w);
+    height:100vh;
+    padding:clamp(2.5rem,6vw,4rem) 1.6rem 2rem;
+    display:flex;flex-direction:column;
+    border-right:1px solid var(--line);
+    overflow-y:auto;
+  }
+
+  .sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
+
+  .sidebar h1{
+    font-size:1.25rem;
+    line-height:1.2;
+    font-weight:600;
+    letter-spacing:-.01em;
+    margin:0 0 .25rem;
+  }
+  .sidebar .role{
+    color:var(--muted);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+    font-size:.75rem;
+    margin:0 0 .15rem;
+    line-height:1.5;
+  }
+  .sidebar .loc{
+    color:var(--faint);
+    font-size:.82rem;
+    margin:0;
+  }
+
+  .sidebar nav{
+    margin-top:2rem;
+    display:flex;flex-direction:column;gap:.15rem;
+  }
+  .sidebar nav a{
+    color:var(--muted);
+    font-size:.92rem;
+    padding:.45rem .7rem;
+    border-radius:5px;
+    transition:background .15s,color .15s;
+  }
+  .sidebar nav a[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
+  .sidebar nav a:hover{
+    background:var(--accent-soft);
+    color:var(--ink);
+    text-decoration:none;
+  }
+
+  .sidebar-footer{
+    margin-top:auto;
+    padding-top:1.6rem;
+    display:flex;flex-direction:column;gap:.55rem;
+    font-size:.82rem;
+  }
+  .sidebar-footer{align-items:flex-start}
+  .sidebar-footer a{
+    display:inline-block;
+    padding:.3rem .85rem;
+    border:1px solid var(--line);border-radius:999px;
+    background:var(--surface);color:var(--ink);
+    line-height:1.4;
+    transition:border-color .15s,color .15s;
+  }
+  .sidebar-footer a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  /* ---- theme toggle --------------------------------------------------- */
+  .theme-toggle{
+    appearance:none;-webkit-appearance:none;
+    background:none;border:1px solid var(--line);
+    color:var(--faint);
+    width:2rem;height:2rem;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    padding:0;margin-top:.8rem;
+    transition:border-color .15s,color .15s;
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle svg{width:16px;height:16px}
+  .theme-toggle .icon-moon{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
+  /* when using system preference (no data-theme), show based on media query */
+  @media (prefers-color-scheme: dark){
+    html:not([data-theme]) .theme-toggle .icon-sun{display:none}
+    html:not([data-theme]) .theme-toggle .icon-moon{display:block}
+  }
+
+  /* ---- main content --------------------------------------------------- */
+  .content{
+    flex:1 1 0;
+    min-width:0;
+    padding:clamp(2.5rem,6vw,4rem) clamp(1.4rem,4vw,3.5rem) 5rem;
+  }
+  .content > *{
+    max-width:40rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* ---- intro block at top of content ---------------------------------- */
+  .intro{margin-bottom:3rem}
+  .intro p{margin:0 0 .7rem;max-width:36rem;font-size:1.05rem}
+  .intro p:last-child{margin-bottom:0}
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.2rem 0 0;padding:0;max-width:36rem}
+  .tags li{font-size:.84rem;padding:.2rem .65rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+
+  /* ---- background summary --------------------------------------------- */
+  ul.plain{margin:0;padding-left:1.1em;max-width:36rem}
+  ul.plain li{margin-bottom:.35rem}
+  ul.plain li::marker{color:var(--faint)}
+
+  /* ---- footer --------------------------------------------------------- */
+  .site-footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--faint);font-size:.82rem}
+
+  /* ---- sections ------------------------------------------------------- */
+  section{margin-top:3.2rem}
+  section h2{
+    font-size:1.05rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.06em;
+    color:var(--faint);
+    margin:0 0 1.2rem;
+  }
+
+  /* ---- writing (post list) --------------------------------------------- */
+  .post-list{list-style:none;margin:0;padding:0}
+  .post-item{border-bottom:1px solid var(--line);padding:1rem 0}
+  .post-item:last-child{border-bottom:0}
+  .post-item a{display:grid;grid-template-columns:1fr auto;gap:.1rem .9rem;align-items:baseline;color:inherit;text-decoration:none}
+  .post-item a:hover .post-title{color:var(--accent)}
+  .post-title{grid-column:1;font-weight:600;font-size:1rem;transition:color .15s}
+  .post-date{grid-column:2;color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.76rem;white-space:nowrap}
+  .post-dek{grid-column:1 / 3;margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
+
+  /* ---- work list ------------------------------------------------------ */
+  .work{list-style:none;margin:0;padding:0}
+  .work li{padding:1rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:5.5rem 1fr;gap:.1rem 1rem}
+  .work li:last-child{border-bottom:0}
+  .work .yr{color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;padding-top:.18rem}
+  .work h3{grid-column:2;margin:0;font-size:.98rem;font-weight:600}
+  .work p{grid-column:2;margin:.25rem 0 0;color:var(--muted);font-size:.92rem}
+
+  /* ---- about ---------------------------------------------------------- */
+  .about p{margin:0 0 .9rem;max-width:36rem}
+  .about p:last-child{margin-bottom:0}
+
+  /* language toggle */
+  .lang-toggle{
+    display:inline-flex;gap:0;border:1px solid var(--line);border-radius:4px;
+    overflow:hidden;font-size:.78rem;margin-left:.8rem;vertical-align:middle;
+  }
+  .lang-toggle button{
+    appearance:none;-webkit-appearance:none;background:none;border:none;
+    padding:.25rem .6rem;cursor:pointer;color:var(--muted);
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;
+    transition:background .15s,color .15s;
+  }
+  .lang-toggle button.active{background:var(--accent);color:var(--on-accent)}
+  .lang-toggle button:not(.active):hover{background:var(--accent-soft);color:var(--ink)}
+  .about-zh{display:none}
+  .about.show-zh .about-en{display:none}
+  .about.show-zh .about-zh{display:block}
+
+  /* ---- reticle animation ---------------------------------------------- */
+  .reticle .ring{stroke-dasharray:101;stroke-dashoffset:0;animation:draw 1s .15s ease-out backwards}
+  .reticle .cross{opacity:1;animation:fade .8s .5s ease-out backwards}
+  .reticle .dot{transform:translate(0,0);opacity:1;transform-origin:center;animation:lock 1s .35s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes draw{from{stroke-dashoffset:101}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes lock{from{transform:translate(7px,-6px);opacity:0}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+
+  /* ---- mobile: sidebar collapses to top bar --------------------------- */
+  .mobile-header{display:none}
+
+  @media (max-width:52rem){
+    .page{flex-direction:column}
+    .sidebar{
+      position:relative;
+      width:100%;flex:0 0 auto;
+      height:auto;
+      border-right:0;border-bottom:1px solid var(--line);
+      padding:1.6rem 1.4rem 1.2rem;
     }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:.3rem .1rem;margin-top:1.2rem}
+    .sidebar nav a{padding:.35rem .6rem;font-size:.85rem}
+    .sidebar-footer{
+      flex-direction:row;flex-wrap:wrap;align-items:center;gap:.5rem;
+      margin-top:1.2rem;padding-top:1rem;
+      border-top:1px solid var(--line);
     }
-    main { max-width: 720px; margin: 0 auto; padding: 72px 20px 48px; }
-    header h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.02em; }
-    .role { color: var(--muted); margin: 0 0 20px; font-size: 1.05rem; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .links a {
-      display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
-      color: var(--fg); text-decoration: none; font-size: 0.95rem; background: var(--card);
-    }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    section { margin-top: 48px; }
-    h2 {
-      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
-      margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-weight: 600;
-    }
-    p { margin: 0 0 14px; }
-    ul.plain { margin: 0; padding-left: 1.1em; }
-    ul.plain li { margin-bottom: 6px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
-    .tags li { font-size: 0.88rem; padding: 3px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
-    a { color: var(--accent); }
-    footer { margin-top: 64px; color: var(--muted); font-size: 0.85rem; }
-  </style>
+    .content{padding:2rem 1.4rem 4rem}
+    .work li{grid-template-columns:1fr}
+    .work h3,.work p{grid-column:1}
+    .work .yr{padding-top:0}
+  }
+</style>
 </head>
+
 <body>
-  <main>
-    <header>
-      <h1>Shuen Yang</h1>
-      <p class="role">GNC Engineer · Luxembourg</p>
-      <ul class="links">
-        <li><a href="https://www.linkedin.com/in/yangys" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/shuenyang" rel="noopener">GitHub</a></li>
-      </ul>
-    </header>
+<div class="page">
 
-    <section>
-      <h2>About</h2>
-      <p>I'm a guidance, navigation and control engineer at Odysseus Space in Luxembourg. I work on pointing, acquisition and tracking (PAT) for the Cyclops™-DTE space laser communication terminal, from control design and modelling through to assembly, integration and test of its two-axis coarse pointing gimbal.</p>
-      <p>My background is in mechanical engineering and control systems. I'm most interested in simulation and modelling, system identification, and model-, software- and hardware-in-the-loop verification for spacecraft.</p>
+  <!-- ================= sidebar ================= -->
+  <aside class="sidebar">
+    <svg class="logo reticle" viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+        <circle class="ring" cx="24" cy="24" r="16"></circle>
+        <path class="cross" d="M24 3v9M24 36v9M3 24h9M36 24h9"></path>
+      </g>
+      <circle class="dot" cx="24" cy="24" r="3" fill="var(--accent)"></circle>
+    </svg>
+
+    <h1>Shuen Yang</h1>
+    <p class="role">GNC Engineer · ODYSSEUS Space</p>
+    <p class="loc">She/Her · Luxembourg</p>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#writing">Writing</a>
+      <a href="matlab.html">MATLAB Contest</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="CV_Shuen_Yang.pdf" target="_blank">CV (PDF)</a>
+      <a href="contact.html">Email</a>
+      <a href="https://www.linkedin.com/in/yangys" rel="me">LinkedIn</a>
+      <a href="https://github.com/shuenyang" rel="me">GitHub</a>
+      <a href="https://www.mathworks.com/matlabcentral/profile/authors/43102866" rel="me">MATLAB Central</a>
+      <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= main content ================= -->
+  <main class="content">
+
+    <!-- ---- about (home) ---- -->
+    <section id="about" class="about" style="margin-top:0">
+      <div class="intro">
+        <p>Control systems engineer at <a href="https://odysseusspace.com">Odysseus Space</a> &mdash;
+        system identification, dynamic modeling, PAT, and GNC for laser
+        communication systems.</p>
+      </div>
+
+      <h2>About
+        <span class="lang-toggle">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+        </span>
+      </h2>
+
+      <div class="about-en">
+        <p>I&rsquo;m a controls engineer who likes problems where mechanical,
+        electrical, and software all have an opinion. Most of my time goes to keeping
+        a beam locked on a target that keeps moving &mdash; which is a satisfyingly
+        honest kind of engineering, because the target does not care how elegant
+        your model is.</p>
+        <p>At Odysseus Space I work on pointing, acquisition and tracking (PAT) for
+        the Cyclops&trade;-DTE space laser communication terminal, from control design
+        and modelling through to assembly, integration and test of its two-axis coarse
+        pointing gimbal. My background is in mechanical engineering and control
+        systems; I&rsquo;m most interested in simulation and modelling, system
+        identification, and model-, software- and hardware-in-the-loop verification
+        for spacecraft.</p>
+        <ul class="tags" aria-label="Focus areas">
+          <li>Pointing &amp; tracking control</li>
+          <li>System identification</li>
+          <li>MIL / SIL / HIL V&amp;V</li>
+          <li>Cascaded &amp; feedforward control</li>
+          <li>Control systems design</li>
+          <li>Sensor fusion</li>
+          <li>Embedded filters &amp; fixed-point</li>
+          <li>AIT &amp; characterization</li>
+          <li>Aerospace engineering</li>
+          <li>MATLAB / Simulink</li>
+          <li>Python</li>
+        </ul>
+      </div>
+
+      <div class="about-zh" lang="zh-Hant">
+        <p>我是一名控制系統工程師，喜歡機械、電子和軟體各有己見的問題。大部分的時間在讓光束鎖定一個不斷移動的目標 &mdash; 這是一種令人滿足且誠實的工程，因為目標不在乎你的模型有多優雅。</p>
+        <p>在 Odysseus Space，我負責 Cyclops&trade;-DTE 太空雷射通訊終端的指向、捕獲與追蹤（PAT），從控制設計與建模，一路延伸到雙軸粗指向萬向架的組裝、整合與測試（AIT）。我的背景是機械工程與控制系統，最感興趣的是模擬與建模、系統識別，以及太空系統的模型／軟體／硬體在環（MIL／SIL／HIL）驗證。</p>
+        <ul class="tags" aria-label="專長領域">
+          <li>指向與追蹤控制</li>
+          <li>系統識別</li>
+          <li>MIL / SIL / HIL 驗證與確認</li>
+          <li>串級與前饋控制</li>
+          <li>控制系統設計</li>
+          <li>感測器融合</li>
+          <li>嵌入式濾波器與定點運算</li>
+          <li>AIT 與特性量測</li>
+          <li>航太工程</li>
+          <li>MATLAB / Simulink</li>
+          <li>Python</li>
+        </ul>
+      </div>
     </section>
 
-    <section>
-      <h2>Focus areas</h2>
-      <ul class="tags">
-        <li>Pointing &amp; tracking control</li>
-        <li>System identification</li>
-        <li>MIL / SIL / HIL V&amp;V</li>
-        <li>Cascaded &amp; feedforward control</li>
-        <li>Embedded filters &amp; fixed-point</li>
-        <li>AIT &amp; characterization</li>
-        <li>MATLAB / Simulink</li>
-        <li>Python</li>
-      </ul>
-    </section>
-
-    <section>
+    <!-- ---- background (at a glance) ---- -->
+    <section id="background">
       <h2>Background</h2>
       <ul class="plain">
         <li>GNC Engineer, Odysseus Space, Luxembourg</li>
-        <li>ADCS internship, CentraleSupélec Space Center (CubeSat)</li>
+        <li>ADCS internship, CentraleSup&eacute;lec Space Center (CubeSat)</li>
         <li>Mechanical engineering internship, Dell Technologies</li>
-        <li>Master's thesis: Dual Extended Kalman Filter vehicle state estimation with dSPACE ASM</li>
+        <li>Master&rsquo;s thesis: Dual Extended Kalman Filter vehicle state estimation with dSPACE ASM</li>
         <li>Formula Student team captain, NTU (2nd place, Formula Student Taiwan 2022)</li>
       </ul>
     </section>
 
-    <footer>© 2026 Shuen Yang</footer>
+    <!-- ---- experience ---- -->
+    <section id="work">
+      <h2>Experience</h2>
+
+      <ul class="work">
+        <li>
+          <span class="yr">2026 &ndash;</span>
+          <h3>GNC Engineer &middot; ODYSSEUS Space</h3>
+          <p>Full-time, on-site in Luxembourg. May 2026 &ndash; present.</p>
+        </li>
+        <li>
+          <span class="yr">2025 &ndash; 26</span>
+          <h3>Control Systems Intern &middot; ODYSSEUS Space</h3>
+          <p>On-site in Luxembourg. Nov 2025 &ndash; May 2026 (7 mos).</p>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <h3>ADCS Engineer (Intern) &middot; CS&sup3;</h3>
+          <p>Centre Spatial de CentraleSup&eacute;lec pour les CubeSats.
+          TOUTATIS ADCS optimization, sensor models + quaternion-based attitude
+          control in MATLAB/Simulink, MEKF for attitude estimation, momentum
+          dumping across reaction wheels and magnetorquers.
+          &Icirc;le-de-France, Feb &ndash; Aug 2025.</p>
+        </li>
+        <li>
+          <span class="yr">2023</span>
+          <h3>Mechanical Engineering Intern &middot; Dell Technologies</h3>
+          <p>Component redesign achieving ~10% cost reduction, adopted across
+          multiple server models. Taipei, Jun &ndash; Aug 2023.</p>
+        </li>
+        <li>
+          <span class="yr">2019 &ndash; 22</span>
+          <h3>Team Lead &middot; NTU Racing</h3>
+          <p>Formula Student electric vehicle &mdash; multibody/multiphysics simulation,
+          ~20% weight reduction, 5&deg; steering free-play improvement. Doubled active
+          membership. 2nd place Formula Student Taiwan 2022. Taipei.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ---- education ---- -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <ul class="work">
+        <li>
+          <span class="yr">2024 &ndash; 25</span>
+          <h3>CentraleSup&eacute;lec &middot; Academic Exchange</h3>
+          <p>2nd year Grande &Eacute;cole engineering studies. Master&rsquo;s-level
+          coursework in French and English. Skills: Python, Control Systems Design.</p>
+        </li>
+        <li>
+          <span class="yr">2022 &ndash; 24</span>
+          <h3>National Taiwan University &middot; M.S. Mechanical Engineering</h3>
+          <p>Researched vehicle dynamics and parameter identification to develop a
+          real-time state estimation algorithm for ADAS using a Dual Extended Kalman
+          Filter and a 4-DOF vehicle model. Implemented with MATLAB/Simulink and
+          dSPACE ASM, enhancing accuracy across various maneuvers.</p>
+        </li>
+        <li>
+          <span class="yr">2018 &ndash; 22</span>
+          <h3>National Taiwan University &middot; B.S. Mechanical Engineering</h3>
+          <p>Dean&rsquo;s list recipient. Captain of Formula Student racing team.
+          Captain of women&rsquo;s rugby team.</p>
+        </li>
+        <li>
+          <span class="yr">2015 &ndash; 18</span>
+          <h3>Taipei First Girls High School</h3>
+          <p></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ---- writing ---- -->
+    <section id="writing">
+      <h2>Writing</h2>
+
+      <ul class="post-list">
+        <li class="post-item">
+          <a href="posts/six-months-then-a-contract.html">
+            <span class="post-title">Six months, then a contract</span>
+            <span class="post-date">2026-05</span>
+            <span class="post-dek">What real engineering taught me that coursework couldn&rsquo;t.</span>
+          </a>
+        </li>
+        <li class="post-item">
+          <a href="posts/encoder-jitter.html">
+            <span class="post-title">When the encoder isn&rsquo;t lying</span>
+            <span class="post-date">2026-04</span>
+            <span class="post-dek">Chasing &ldquo;jitter&rdquo; that turned out to live in the structure, not the sensor.</span>
+          </a>
+        </li>
+        <li class="post-item">
+          <a href="posts/settling-in-luxembourg.html">
+            <span class="post-title">Settling in Luxembourg</span>
+            <span class="post-date">2026</span>
+            <span class="post-dek">Notes on integrating into a small, multilingual country as a newcomer.</span>
+          </a>
+        </li>
+        <li class="post-item">
+          <a href="posts/exchange-centralesupelec.html">
+            <span class="post-title">One year at CentraleSup&eacute;lec &mdash; exchange report</span>
+            <span class="post-date">2025</span>
+            <span class="post-dek">Academic exchange in France: courses, CubeSat projects, campus life, and advice. <em>(Traditional Chinese)</em></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">&copy; 2026 Shuen Yang</footer>
+
   </main>
+</div>
+
+<script>
+(function(){
+  var btn = document.querySelector('.theme-toggle');
+  var html = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch(e) {}
+  if(stored) html.setAttribute('data-theme', stored);
+
+  btn.addEventListener('click', function(){
+    var current = html.getAttribute('data-theme');
+    var isDark;
+    if(current){
+      isDark = current === 'dark';
+    } else {
+      isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    var next = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+  });
+
+  // About section language toggle
+  var langBtns = document.querySelectorAll('.lang-btn');
+  var aboutSection = document.querySelector('#about');
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      langBtns.forEach(function(x){ x.classList.remove('active') });
+      b.classList.add('active');
+      if(b.getAttribute('data-lang') === 'zh'){
+        aboutSection.classList.add('show-zh');
+      } else {
+        aboutSection.classList.remove('show-zh');
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
