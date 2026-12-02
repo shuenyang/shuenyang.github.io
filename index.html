@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shuen Yang</title>
+  <meta name="description" content="Shuen Yang, GNC engineer working on pointing, acquisition and tracking control for space laser communication terminals.">
+  <style>
+    :root {
+      --bg: #fbfbf9;
+      --fg: #1c1d1f;
+      --muted: #5f636b;
+      --line: #e3e3de;
+      --accent: #2557d6;
+      --card: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --fg: #e8e8e6;
+        --muted: #9a9ea6;
+        --line: #2a2c30;
+        --accent: #7aa2ff;
+        --card: #17181b;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 72px 20px 48px; }
+    header h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .role { color: var(--muted); margin: 0 0 20px; font-size: 1.05rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .links a {
+      display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--fg); text-decoration: none; font-size: 0.95rem; background: var(--card);
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+    section { margin-top: 48px; }
+    h2 {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+      margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-weight: 600;
+    }
+    p { margin: 0 0 14px; }
+    ul.plain { margin: 0; padding-left: 1.1em; }
+    ul.plain li { margin-bottom: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .tags li { font-size: 0.88rem; padding: 3px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
+    a { color: var(--accent); }
+    footer { margin-top: 64px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Shuen Yang</h1>
+      <p class="role">GNC Engineer · Luxembourg</p>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/yangys" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/shuenyang" rel="noopener">GitHub</a></li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p>I'm a guidance, navigation and control engineer at Odysseus Space in Luxembourg. I work on pointing, acquisition and tracking (PAT) for the Cyclops™-DTE space laser communication terminal, from control design and modelling through to assembly, integration and test of its two-axis coarse pointing gimbal.</p>
+      <p>My background is in mechanical engineering and control systems. I'm most interested in simulation and modelling, system identification, and model-, software- and hardware-in-the-loop verification for spacecraft.</p>
+    </section>
+
+    <section>
+      <h2>Focus areas</h2>
+      <ul class="tags">
+        <li>Pointing &amp; tracking control</li>
+        <li>System identification</li>
+        <li>MIL / SIL / HIL V&amp;V</li>
+        <li>Cascaded &amp; feedforward control</li>
+        <li>Embedded filters &amp; fixed-point</li>
+        <li>AIT &amp; characterization</li>
+        <li>MATLAB / Simulink</li>
+        <li>Python</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Background</h2>
+      <ul class="plain">
+        <li>GNC Engineer, Odysseus Space, Luxembourg</li>
+        <li>ADCS internship, CentraleSupélec Space Center (CubeSat)</li>
+        <li>Mechanical engineering internship, Dell Technologies</li>
+        <li>Master's thesis: Dual Extended Kalman Filter vehicle state estimation with dSPACE ASM</li>
+        <li>Formula Student team captain, NTU (2nd place, Formula Student Taiwan 2022)</li>
+      </ul>
+    </section>
+
+    <footer>© 2026 Shuen Yang</footer>
+  </main>
+</body>
+</html>
