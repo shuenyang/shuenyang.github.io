@@ -227,23 +227,6 @@
   .about p{margin:0 0 .9rem;max-width:36rem}
   .about p:last-child{margin-bottom:0}
 
-  /* language toggle */
-  .lang-toggle{
-    display:inline-flex;gap:0;border:1px solid var(--line);border-radius:4px;
-    overflow:hidden;font-size:.78rem;margin-left:.8rem;vertical-align:middle;
-  }
-  .lang-toggle button{
-    appearance:none;-webkit-appearance:none;background:none;border:none;
-    padding:.25rem .6rem;cursor:pointer;color:var(--muted);
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;
-    transition:background .15s,color .15s;
-  }
-  .lang-toggle button.active{background:var(--accent);color:var(--on-accent)}
-  .lang-toggle button:not(.active):hover{background:var(--accent-soft);color:var(--ink)}
-  .about-zh{display:none}
-  .about.show-zh .about-en{display:none}
-  .about.show-zh .about-zh{display:block}
-
   /* ---- reticle animation ---------------------------------------------- */
   .reticle .ring{stroke-dasharray:101;stroke-dashoffset:0;animation:draw 1s .15s ease-out backwards}
   .reticle .cross{opacity:1;animation:fade .8s .5s ease-out backwards}
@@ -332,60 +315,15 @@
         communication systems.</p>
       </div>
 
-      <h2>About
-        <span class="lang-toggle">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中文</button>
-        </span>
-      </h2>
+      <h2>About</h2>
 
       <div class="about-en">
-        <p>I&rsquo;m a GNC engineer who likes problems where mechanical,
-        electrical, and software all have an opinion. Most of my time goes to keeping
-        a beam locked on a target that keeps moving &mdash; which is a satisfyingly
-        honest kind of engineering, because the target does not care how elegant
-        your model is.</p>
-        <p>At Odysseus Space I work on pointing, acquisition and tracking (PAT) for
-        the Cyclops&trade;-DTE space laser communication terminal, from control design
-        and modelling through to assembly, integration and test of its two-axis coarse
-        pointing gimbal. My background is in mechanical engineering and control
-        systems; I&rsquo;m most interested in simulation and modelling, system
-        identification, and model-, software- and hardware-in-the-loop verification
-        for spacecraft.</p>
-        <p>Outside work, I play rugby with the
-        <a href="https://www.instagram.com/walferdangerugbyladies/" rel="noopener">Walferdange Rugby Ladies</a>.</p>
-        <ul class="tags" aria-label="Focus areas">
-          <li>Pointing &amp; tracking control</li>
-          <li>System identification</li>
-          <li>MIL / SIL / HIL V&amp;V</li>
-          <li>Cascaded &amp; feedforward control</li>
-          <li>Control systems design</li>
-          <li>Sensor fusion</li>
-          <li>Embedded filters &amp; fixed-point</li>
-          <li>AIT &amp; characterization</li>
-          <li>Attitude determination &amp; control</li>
-          <li>MATLAB / Simulink</li>
-          <li>Python</li>
-        </ul>
-      </div>
-
-      <div class="about-zh" lang="zh-Hant">
-        <p>我是一名 GNC 工程師，喜歡機械、電子和軟體各有己見的問題。大部分的時間在讓光束鎖定一個不斷移動的目標 &mdash; 這是一種令人滿足且誠實的工程，因為目標不在乎你的模型有多優雅。</p>
-        <p>在 Odysseus Space，我負責 Cyclops&trade;-DTE 太空雷射通訊終端的指向、捕獲與追蹤（PAT），從控制設計與建模，一路延伸到雙軸粗指向萬向架的組裝、整合與測試（AIT）。我的背景是機械工程與控制系統，最感興趣的是模擬與建模、系統識別，以及太空系統的模型／軟體／硬體在環（MIL／SIL／HIL）驗證。</p>
-        <p>工作之餘，我在 <a href="https://www.instagram.com/walferdangerugbyladies/" rel="noopener">Walferdange Rugby Ladies</a> 打橄欖球。</p>
-        <ul class="tags" aria-label="專長領域">
-          <li>指向與追蹤控制</li>
-          <li>系統識別</li>
-          <li>MIL / SIL / HIL 驗證與確認</li>
-          <li>串級與前饋控制</li>
-          <li>控制系統設計</li>
-          <li>感測器融合</li>
-          <li>嵌入式濾波器與定點運算</li>
-          <li>AIT 與特性量測</li>
-          <li>姿態判定與控制</li>
-          <li>MATLAB / Simulink</li>
-          <li>Python</li>
-        </ul>
+        <p>I&rsquo;m an engineer, but mostly I&rsquo;m curious &mdash; about how things
+        move, how people think, and what happens when the two meet. I&rsquo;ve lived in
+        Taipei, France and Luxembourg, and learned the most from conversations I
+        didn&rsquo;t expect to have. Outside work I play rugby with the
+        <a href="https://www.instagram.com/walferdangerugbyladies/" rel="noopener">Walferdange Rugby Ladies</a>
+        and read philosophy and literature. Always up for a new idea.</p>
       </div>
     </section>
 
@@ -426,6 +364,20 @@
           ~20% weight reduction, 5&deg; steering free-play improvement. Doubled active
           membership. 2nd place Formula Student Taiwan 2022. Taipei.</p>
         </li>
+      </ul>
+
+      <ul class="tags" aria-label="Skills">
+        <li>Pointing &amp; tracking control</li>
+        <li>System identification</li>
+        <li>MIL / SIL / HIL V&amp;V</li>
+        <li>Cascaded &amp; feedforward control</li>
+        <li>Control systems design</li>
+        <li>Sensor fusion</li>
+        <li>Embedded filters &amp; fixed-point</li>
+        <li>AIT &amp; characterization</li>
+        <li>Attitude determination &amp; control</li>
+        <li>MATLAB / Simulink</li>
+        <li>Python</li>
       </ul>
     </section>
 
@@ -496,21 +448,6 @@
     var next = isDark ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch(e) {}
-  });
-
-  // About section language toggle
-  var langBtns = document.querySelectorAll('.lang-btn');
-  var aboutSection = document.querySelector('#about');
-  langBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      langBtns.forEach(function(x){ x.classList.remove('active') });
-      b.classList.add('active');
-      if(b.getAttribute('data-lang') === 'zh'){
-        aboutSection.classList.add('show-zh');
-      } else {
-        aboutSection.classList.remove('show-zh');
-      }
-    });
   });
 })();
 </script>
