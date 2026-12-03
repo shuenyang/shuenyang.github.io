@@ -286,7 +286,9 @@
   /* ---- privacy prose ------------------------------------------------ */
   .prose h3{font-size:1rem;font-weight:600;margin:2rem 0 .5rem}
   .prose p{margin:0 0 .9rem;max-width:36rem}
-  .prose code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em;background:var(--accent-soft);padding:.08em .35em;border-radius:2px}
+  .prose code{white-space:nowrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em;background:var(--accent-soft);padding:.08em .35em;border-radius:2px}
+  .sidebar h1 a{color:inherit}
+  .content > section:first-child{margin-top:0}
 </style>
 </head>
 
@@ -303,7 +305,7 @@
       <circle class="dot" cx="24" cy="24" r="3" fill="var(--accent)"></circle>
     </svg>
 
-    <h1><a href="index.html" style="color:inherit">Shuen Yang</a></h1>
+    <h1><a href="index.html">Shuen Yang</a></h1>
     <p class="role">GNC Engineer · Odysseus Space</p>
     <p class="loc">She/Her · Luxembourg</p>
 
@@ -321,7 +323,7 @@
       <a href="https://www.linkedin.com/in/yangys" rel="me">LinkedIn</a>
       <a href="https://github.com/shuenyang" rel="me">GitHub</a>
       <a href="https://www.mathworks.com/matlabcentral/profile/authors/43102866" rel="me">MATLAB Central</a>
-      <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
       </button>
@@ -331,7 +333,7 @@
   <!-- ================= main content ================= -->
   <main class="content">
 
-    <section id="privacy" class="prose" style="margin-top:0">
+    <section id="privacy" class="prose">
       <h2>Privacy</h2>
       <div class="intro">
         <p>This is a small personal website run by Shuen Yang. This note explains, in plain
