@@ -97,7 +97,7 @@
 
   .sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
 
-  .sidebar h1{
+  .sidebar .site-title{
     font-size:1.25rem;
     line-height:1.2;
     font-weight:600;
@@ -200,7 +200,7 @@
 
   /* ---- sections ------------------------------------------------------- */
   section{margin-top:3.2rem}
-  section h2{
+  section h1, section h2{
     font-size:1.05rem;font-weight:600;
     text-transform:uppercase;letter-spacing:.06em;
     color:var(--faint);
@@ -271,7 +271,7 @@
   .prose h3{font-size:1rem;font-weight:600;margin:2rem 0 .5rem}
   .prose p{margin:0 0 .9rem;max-width:36rem}
   .prose code{white-space:nowrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em;background:var(--accent-soft);padding:.08em .35em;border-radius:2px}
-  .sidebar h1 a{color:inherit}
+  .sidebar .site-title a{color:inherit}
   .content > section:first-child{margin-top:0}
 </style>
 </head>
@@ -289,7 +289,7 @@
       <circle class="dot" cx="24" cy="24" r="3" fill="var(--accent)"></circle>
     </svg>
 
-    <h1><a href="index.html">Shuen Yang</a></h1>
+    <p class="site-title"><a href="index.html">Shuen Yang</a></p>
     <p class="role">GNC Engineer · Odysseus Space</p>
     <p class="loc">She/Her · Luxembourg</p>
 
@@ -318,7 +318,7 @@
   <main class="content">
 
     <section id="privacy" class="prose">
-      <h2>Privacy</h2>
+      <h1>Privacy</h1>
       <div class="intro">
         <p>This is a small personal website run by Shuen Yang. This note explains, in plain
         language, what data is collected when you visit and why.</p>

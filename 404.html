@@ -96,7 +96,7 @@
 
   .sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
 
-  .sidebar h1{
+  .sidebar .site-title{
     font-size:1.25rem;
     line-height:1.2;
     font-weight:600;
@@ -199,7 +199,7 @@
 
   /* ---- sections ------------------------------------------------------- */
   section{margin-top:3.2rem}
-  section h2{
+  section h1, section h2{
     font-size:1.05rem;font-weight:600;
     text-transform:uppercase;letter-spacing:.06em;
     color:var(--faint);
@@ -266,7 +266,7 @@
   }
   .lede-links{font-size:.92rem !important;color:var(--muted)}
   .note{color:var(--faint);font-size:.85rem;margin-top:1.2rem}
-  .sidebar h1 a{color:inherit}
+  .sidebar .site-title a{color:inherit}
   .content > section:first-child{margin-top:0}
 </style>
 </head>
@@ -284,7 +284,7 @@
       <circle class="dot" cx="24" cy="24" r="3" fill="var(--accent)"></circle>
     </svg>
 
-    <h1><a href="/">Shuen Yang</a></h1>
+    <p class="site-title"><a href="/">Shuen Yang</a></p>
     <p class="role">GNC Engineer · Odysseus Space</p>
     <p class="loc">She/Her · Luxembourg</p>
 
@@ -313,7 +313,7 @@
   <main class="content">
 
     <section id="not-found">
-      <h2>404</h2>
+      <h1>404</h1>
       <div class="intro">
         <p>Page not found. The link may be broken, or the page may have moved.</p>
         <p><a href="/">&larr; Back to the home page</a></p>
