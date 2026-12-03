@@ -1,0 +1,37 @@
+name: Regenerate sitemap
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Never run two regenerations at once; the second would fail to push.
+concurrency:
+  group: sitemap
+  cancel-in-progress: false
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out with full history (needed for per-file lastmod dates)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build sitemap.xml
+        run: python3 scripts/build_sitemap.py
+
+      - name: Commit sitemap.xml if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- sitemap.xml)" ]; then
+            echo "sitemap.xml unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "chore: regenerate sitemap [skip ci]"
+          git push
