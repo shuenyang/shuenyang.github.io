@@ -187,7 +187,8 @@
   }
 
   /* ---- intro block at top of content ---------------------------------- */
-  .intro{margin-bottom:3rem}
+  .intro{margin-bottom:3rem;display:flex;align-items:center;gap:1.4rem}
+  .intro .portrait{flex:0 0 auto;width:112px;height:112px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
   .intro p{margin:0 0 .7rem;max-width:36rem;font-size:1.05rem}
   .intro p:last-child{margin-bottom:0}
   .tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.2rem 0 0;padding:0;max-width:36rem}
@@ -260,6 +261,8 @@
     }
     .content{padding:2rem 1.4rem 4rem}
     .work li{grid-template-columns:1fr}
+    .intro{gap:1rem}
+    .intro .portrait{width:80px;height:80px}
     .work h3,.work p{grid-column:1}
     .work .yr{padding-top:0}
   }
@@ -310,9 +313,12 @@
     <!-- ---- about (home) ---- -->
     <section id="about" class="about" style="margin-top:0">
       <div class="intro">
+        <img class="portrait" src="media/profile.jpg" alt="Shuen Yang" width="112" height="112">
+        <div>
         <p>GNC engineer at <a href="https://odysseusspace.com">Odysseus Space</a> &mdash;
         system identification, dynamic modeling, PAT, and GNC for laser
         communication systems.</p>
+        </div>
       </div>
 
       <h2>About</h2>
