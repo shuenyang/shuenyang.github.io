@@ -228,23 +228,6 @@
   .about p{margin:0 0 .9rem;max-width:36rem}
   .about p:last-child{margin-bottom:0}
 
-  /* language toggle */
-  .lang-toggle{
-    display:inline-flex;gap:0;border:1px solid var(--line);border-radius:4px;
-    overflow:hidden;font-size:.78rem;margin-left:.8rem;vertical-align:middle;
-  }
-  .lang-toggle button{
-    appearance:none;-webkit-appearance:none;background:none;border:none;
-    padding:.25rem .6rem;cursor:pointer;color:var(--muted);
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;
-    transition:background .15s,color .15s;
-  }
-  .lang-toggle button.active{background:var(--accent);color:var(--on-accent)}
-  .lang-toggle button:not(.active):hover{background:var(--accent-soft);color:var(--ink)}
-  .about-zh{display:none}
-  .about.show-zh .about-en{display:none}
-  .about.show-zh .about-zh{display:block}
-
   /* ---- reticle animation ---------------------------------------------- */
   .reticle .ring{stroke-dasharray:101;stroke-dashoffset:0;animation:draw 1s .15s ease-out backwards}
   .reticle .cross{opacity:1;animation:fade .8s .5s ease-out backwards}
@@ -418,21 +401,6 @@
     try { localStorage.setItem('theme', next); } catch(e) {}
   });
 
-  // About section language toggle
-  var langBtns = document.querySelectorAll('.lang-btn');
-  var aboutSection = document.querySelector('#about');
-  if(!aboutSection) langBtns = [];
-  langBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      langBtns.forEach(function(x){ x.classList.remove('active') });
-      b.classList.add('active');
-      if(b.getAttribute('data-lang') === 'zh'){
-        aboutSection.classList.add('show-zh');
-      } else {
-        aboutSection.classList.remove('show-zh');
-      }
-    });
-  });
   // Game previews: play only while on screen
   var vids = document.querySelectorAll('.game video');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
