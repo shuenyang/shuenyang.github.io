@@ -60,7 +60,7 @@ a:hover{color:var(--navy);text-decoration-color:var(--orange)}
 .sidebar :focus-visible,.consent-banner :focus-visible{outline-color:var(--orange)}
 
 /* mono label voice: kickers, dates, metadata, chips */
-.label,.role,.loc,.yr,.post-date,.meta,.back,figcaption{
+.label,.role,.loc,.yr,.post-date,.meta,.back{
   font-family:var(--font-mono);font-weight:400;text-transform:uppercase;letter-spacing:var(--track);
 }
 
@@ -89,6 +89,7 @@ a:hover{color:var(--navy);text-decoration-color:var(--orange)}
 /* ---- 4. components ------------------------------------------------------ */
 
 /* sidebar: identity */
+.sidebar > *{flex-shrink:0}  /* never squash items (the logo collapsed to 0 px on short windows); the sidebar scrolls instead */
 .sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
 .sidebar h1,.sidebar .site-title{
   font-family:var(--font-head);font-size:1.3rem;font-weight:600;line-height:1.2;letter-spacing:-.01em;
@@ -139,7 +140,7 @@ section h2::before,section > h1::before{
   content:"";display:block;width:2rem;height:2px;background:var(--orange);margin-bottom:.7rem;
 }
 
-/* intro (hero): faint drawing grid, portrait as a figure */
+/* intro (hero): faint drawing grid + portrait */
 .intro{margin-bottom:3rem}
 .intro p{margin:0 0 .7rem;max-width:36rem;font-size:1.05rem}
 .intro p:last-child{margin-bottom:0}
@@ -154,7 +155,6 @@ section h2::before,section > h1::before{
 .about .intro p{color:var(--navy);font-size:1.1rem}
 .portrait-fig{flex:0 0 auto;margin:0}
 .portrait-fig img{display:block;width:112px;height:112px;object-fit:cover;border:1px solid var(--steel);border-radius:2px}
-.portrait-fig figcaption{margin-top:.45rem;font-size:.62rem;color:var(--graphite);white-space:nowrap}
 
 .about p{margin:0 0 .9rem;max-width:36rem}
 .about p:last-child{margin-bottom:0}
