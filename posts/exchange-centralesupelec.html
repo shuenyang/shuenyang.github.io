@@ -23,97 +23,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../consent.css">
 <script src="../consent.js" defer></script>
 
-<style>
-  :root,html[data-theme="light"]{
-    --bg:#f5f6f7;--surface:#ffffff;--ink:#16191f;--muted:#5c6672;--faint:#8b95a1;
-    --line:#dfe3e7;--accent:#17607b;--accent-soft:#e2edf1;--sidebar-w:16rem;
-  }
-  @media(prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --bg:#0e1116;--surface:#141922;--ink:#e7ebef;--muted:#97a1af;--faint:#69737f;
-      --line:#232b36;--accent:#63b4cd;--accent-soft:#16303a;
-    }
-  }
-  html[data-theme="dark"]{
-    --bg:#0e1116;--surface:#141922;--ink:#e7ebef;--muted:#97a1af;--faint:#69737f;
-    --line:#232b36;--accent:#63b4cd;--accent-soft:#16303a;
-  }
-
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-  ::selection{background:var(--accent-soft);color:var(--ink)}
-  a{color:var(--accent);text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-  .page{display:flex;min-height:100vh}
-  .sidebar{position:sticky;top:0;width:var(--sidebar-w);flex:0 0 var(--sidebar-w);height:100vh;
-    padding:clamp(2.5rem,6vw,4rem) 1.6rem 2rem;display:flex;flex-direction:column;
-    border-right:1px solid var(--line);overflow-y:auto;}
-  .sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
-  .sidebar .site-title{font-size:1.25rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 .25rem}
-  .sidebar .role{color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;margin:0 0 .15rem;line-height:1.5}
-  .sidebar .loc{color:var(--faint);font-size:.82rem;margin:0}
-  .sidebar nav{margin-top:2rem;display:flex;flex-direction:column;gap:.15rem}
-  .sidebar nav a{color:var(--muted);font-size:.92rem;padding:.45rem .7rem;border-radius:5px;transition:background .15s,color .15s}
-  .sidebar nav a:hover{background:var(--accent-soft);color:var(--ink);text-decoration:none}
-  .sidebar-footer{margin-top:auto;padding-top:1.6rem;display:flex;flex-direction:column;gap:.55rem;font-size:.82rem}
-  .sidebar-footer a{color:var(--faint)}
-  .sidebar-footer a:hover{color:var(--accent)}
-
-  .theme-toggle{appearance:none;-webkit-appearance:none;background:none;border:1px solid var(--line);color:var(--faint);
-    width:2rem;height:2rem;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
-    padding:0;margin-top:.8rem;transition:border-color .15s,color .15s;}
-  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
-  .theme-toggle svg{width:16px;height:16px}
-  .theme-toggle .icon-moon{display:none}
-  html[data-theme="dark"] .theme-toggle .icon-sun{display:none}
-  html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
-  @media(prefers-color-scheme:dark){
-    html:not([data-theme]) .theme-toggle .icon-sun{display:none}
-    html:not([data-theme]) .theme-toggle .icon-moon{display:block}
-  }
-
-  .content{flex:1 1 0;min-width:0;max-width:44rem;padding:clamp(2.5rem,6vw,4rem) clamp(1.4rem,4vw,3.5rem) 5rem}
-
-  .back{display:inline-block;margin-bottom:2rem;color:var(--muted);font-size:.9rem}
-  .back:hover{color:var(--accent)}
-
-  .post-header{margin-bottom:2.2rem}
-  .post-header h1{font-size:clamp(1.4rem,4vw,1.8rem);font-weight:600;line-height:1.25;margin:0 0 .4rem}
-  .post-header .meta{color:var(--faint);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem}
-  .post-header .dek{color:var(--muted);font-size:1rem;margin:.6rem 0 0}
-
-  .post-content p{margin:0 0 1rem;max-width:36rem}
-  .post-content p:last-child{margin-bottom:0}
-  .site-footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--faint);font-size:.82rem;max-width:36rem}
-  .post-content code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em;background:var(--accent-soft);padding:.08em .35em;border-radius:2px}
-
-  .reticle .ring{stroke-dasharray:101;stroke-dashoffset:0;animation:draw 1s .15s ease-out backwards}
-  .reticle .cross{opacity:1;animation:fade .8s .5s ease-out backwards}
-  .reticle .dot{transform:translate(0,0);opacity:1;transform-origin:center;animation:lock 1s .35s cubic-bezier(.2,.7,.2,1) backwards}
-  @keyframes draw{from{stroke-dashoffset:101}}
-  @keyframes fade{from{opacity:0}}
-  @keyframes lock{from{transform:translate(7px,-6px);opacity:0}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-  @media(max-width:52rem){
-    .page{flex-direction:column}
-    .sidebar{position:relative;width:100%;flex:0 0 auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:1.6rem 1.4rem 1.2rem}
-    .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:.3rem .1rem;margin-top:1.2rem}
-    .sidebar nav a{padding:.35rem .6rem;font-size:.85rem}
-    .sidebar-footer{flex-direction:row;gap:1rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
-    .content{padding:2rem 1.4rem 4rem}
-  }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -132,11 +47,11 @@
 
   <aside class="sidebar">
     <svg class="logo reticle" viewBox="0 0 48 48" aria-hidden="true">
-      <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+      <g fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round">
         <circle class="ring" cx="24" cy="24" r="16"></circle>
         <path class="cross" d="M24 3v9M24 36v9M3 24h9M36 24h9"></path>
       </g>
-      <circle class="dot" cx="24" cy="24" r="3" fill="var(--accent)"></circle>
+      <circle class="dot" cx="24" cy="24" r="3" fill="var(--orange)"></circle>
     </svg>
     <p class="site-title">Shuen Yang</p>
     <p class="role">GNC Engineer &middot; Odysseus Space</p>
@@ -152,10 +67,6 @@
       <!-- CV link hidden until PDF is uploaded: <a href="../CV_Shuen_Yang.pdf" target="_blank">CV (PDF)</a> -->
       <a href="../contact.html">Contact</a>
       <a href="https://www.linkedin.com/in/yangys" rel="me">LinkedIn</a>
-      <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      </button>
     </div>
   </aside>
 
@@ -257,15 +168,7 @@
 
 <script>
 (function(){
-  var btn=document.querySelector('.theme-toggle'),html=document.documentElement,
-      stored=localStorage.getItem('theme');
-  if(stored) html.setAttribute('data-theme',stored);
-  btn.addEventListener('click',function(){
-    var c=html.getAttribute('data-theme'),isDark;
-    if(c){isDark=c==='dark'}else{isDark=window.matchMedia('(prefers-color-scheme:dark)').matches}
-    var next=isDark?'light':'dark';
-    html.setAttribute('data-theme',next);localStorage.setItem('theme',next);
-  });
+  try { localStorage.removeItem('theme'); } catch(e) {} // dark theme retired: forget any stored choice
 })();
 </script>
 </body>
