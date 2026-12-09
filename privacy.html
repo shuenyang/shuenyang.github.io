@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=20261210">
-<link rel="stylesheet" href="consent.css?v=20261210">
+<link rel="stylesheet" href="site.css?v=20261210b">
+<link rel="stylesheet" href="consent.css?v=20261210b">
 <script src="consent.js" defer></script>
 
 </head>
@@ -53,7 +53,6 @@
       <a href="index.html#work">Experience</a>
       <a href="index.html#education">Education</a>
       <a href="index.html#writing">Writing</a>
-      <a href="arcade/">Arcade</a>
     </nav>
 
     <div class="sidebar-footer">
@@ -121,5 +120,18 @@
 
 })();
 </script>
+<a class="arcade-fab" href="arcade/" aria-label="Arcade: one-button space games">
+  <svg class="joystick" viewBox="0 0 40 40" aria-hidden="true">
+    <rect class="joy-base" x="5" y="29" width="30" height="7" rx="3"/>
+    <g class="joy-stick">
+      <line x1="20" y1="30" x2="20" y2="14" stroke-width="2.6" stroke-linecap="round"/>
+      <circle class="joy-ball" cx="20" cy="11" r="5"/>
+    </g>
+    <ellipse class="joy-collar" cx="20" cy="30" rx="6" ry="2"/>
+    <circle class="joy-btn" cx="31" cy="27" r="2.3"/>
+  </svg>
+  <span>Arcade</span>
+</a>
+<script src="arcade-fab.js" defer></script>
 </body>
 </html>
