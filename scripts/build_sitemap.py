@@ -16,7 +16,7 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape
 
 BASE_URL = "https://shuenyang.github.io/"
-EXCLUDE_FILES = {"404.html", "privacy.html"}  # matched against the repo-relative path
+EXCLUDE_FILES = {"404.html", "privacy.html", "matlab.html"}  # matched against the repo-relative path (matlab.html: redirect stub)
 EXCLUDE_GLOBS = ["google*.html"]              # matched against the file name, any folder
 EXCLUDE_DIRS = (".github/", "scripts/", "node_modules/")
 
