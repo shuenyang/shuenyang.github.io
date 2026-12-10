@@ -75,7 +75,7 @@ a:hover{color:var(--navy);text-decoration-color:var(--orange)}
   position:sticky;top:0;
   width:var(--sidebar-w);flex:0 0 var(--sidebar-w);
   height:100vh;overflow-y:auto;
-  padding:clamp(2.5rem,6vw,4rem) 1.4rem 2rem;
+  padding:clamp(1.6rem,3.5vw,2.4rem) 1.4rem 2rem;
   display:flex;flex-direction:column;
   background:var(--navy);color:var(--offwhite);
 }
@@ -90,7 +90,7 @@ a:hover{color:var(--navy);text-decoration-color:var(--orange)}
 
 /* sidebar: identity */
 .sidebar > *{flex-shrink:0}  /* never squash items (the logo collapsed to 0 px on short windows); the sidebar scrolls instead */
-.sidebar .logo{width:36px;height:36px;margin-bottom:1.2rem}
+.sidebar .logo{width:64px;height:64px;margin:0 0 1.4rem -4px}  /* -4px: viewBox has a 3-unit inset, so the crosshair tips line up with the text edge */
 .sidebar h1,.sidebar .site-title{
   font-family:var(--font-head);font-size:1.3rem;font-weight:600;line-height:1.2;letter-spacing:-.01em;
   color:var(--offwhite);margin:0 0 .5rem;
@@ -240,27 +240,41 @@ section h2::before,section > h1::before{
   font-size:.8rem;color:var(--graphite);
 }
 
-/* arcade launcher: floating joystick, bottom right (all pages) */
+/* arcade launcher: floating joystick, bottom right (all pages).
+   Orange fill so it stands out on the off-white page (navy on orange 5.12:1);
+   slides up shortly after load, then pings three times. */
 .arcade-fab{
   position:fixed;z-index:40;
   right:clamp(.9rem,2.5vw,1.6rem);
   bottom:calc(clamp(.9rem,2.5vw,1.6rem) + var(--consent-h,0px));  /* --consent-h: arcade-fab.js */
   display:flex;align-items:center;gap:.55rem;
   padding:.45rem 1.05rem .45rem .55rem;
-  background:var(--navy);color:var(--offwhite);text-decoration:none;
+  background:var(--orange);color:var(--navy);text-decoration:none;
   border:1px solid var(--orange);border-radius:999px;
   box-shadow:0 6px 18px rgba(23,42,58,.28);
   font-family:var(--font-mono);font-size:.78rem;font-weight:500;line-height:1;
   text-transform:uppercase;letter-spacing:var(--track);
-  transition:transform .15s,box-shadow .15s,color .15s,bottom .2s;
+  transition:transform .15s,box-shadow .15s,color .15s,background-color .15s,border-color .15s,bottom .2s;
+  animation:fab-in .6s .5s cubic-bezier(.2,.8,.3,1.15) backwards;  /* backwards: hover transform still works afterwards */
 }
-.arcade-fab:hover{color:var(--orange);text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,42,58,.34)}
+.arcade-fab::after{  /* ping ring */
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 0 rgba(231,123,66,.55);
+  animation:fab-ping 2.4s ease-out 1.3s 3;
+}
+.arcade-fab:hover{background:var(--navy);border-color:var(--navy);color:var(--orange);text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,42,58,.34)}
 .arcade-fab:focus-visible{outline:2px solid var(--orange-ink);outline-offset:3px}
+@keyframes fab-in{from{transform:translateY(calc(100% + 2rem));opacity:0}}
+@keyframes fab-ping{to{box-shadow:0 0 0 14px rgba(231,123,66,0)}}
+@media (prefers-reduced-motion:reduce){.arcade-fab,.arcade-fab::after{animation:none}}
 .joystick{width:34px;height:34px;flex:0 0 auto;overflow:visible}
-.joy-base{fill:var(--steel)}
+/* joystick on orange: navy parts; back to the original colours on the navy hover state */
+.joy-base,.joy-ball,.joy-btn{fill:var(--navy)}
 .joy-collar{fill:var(--offwhite)}
-.joy-stick line{stroke:var(--offwhite)}
-.joy-ball,.joy-btn{fill:var(--orange)}
+.joy-stick line{stroke:var(--navy)}
+.arcade-fab:hover .joy-base{fill:var(--steel)}
+.arcade-fab:hover .joy-ball,.arcade-fab:hover .joy-btn{fill:var(--orange)}
+.arcade-fab:hover .joy-stick line{stroke:var(--offwhite)}
 .joy-stick{transform-box:view-box;transform-origin:20px 30px;animation:joy-tilt 2.8s ease-in-out infinite}
 .joy-btn{transform-box:fill-box;transform-origin:center;animation:joy-press 2.8s ease-in-out infinite}
 .arcade-fab:hover .joy-stick,.arcade-fab:hover .joy-btn{animation-duration:.9s}
@@ -282,7 +296,7 @@ section h2::before,section > h1::before{
 @media (max-width:52rem){
   .page{flex-direction:column;background:none}
   .sidebar{position:relative;width:100%;flex:0 0 auto;height:auto;padding:1.6rem 1.4rem 1.2rem}
-  .sidebar .logo{width:30px;height:30px;margin-bottom:.8rem}
+  .sidebar .logo{width:48px;height:48px;margin:0 0 1rem -3px}
   .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:.2rem .1rem;margin-top:1.1rem}
   .sidebar nav a{padding:.32rem .6rem;font-size:.86rem;border-left:0;border-bottom:2px solid transparent}
   .sidebar nav a:hover,.sidebar nav a[aria-current="page"]{border-bottom-color:var(--orange)}
