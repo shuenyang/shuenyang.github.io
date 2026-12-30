@@ -1,7 +1,7 @@
 /* Analytics consent banner (see consent.js). Navy bar, off-white text;
    Primary button orange filled, secondary off-white outline.
    Brand tokens come from site.css; fallbacks keep it usable on its own.
-   Footer links (Privacy / Cookie settings) are styled in site.css. */
+   Footer "Cookie settings" link is styled in site.css. */
 .consent-banner{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
   display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.2rem;
@@ -12,6 +12,7 @@
 }
 .consent-banner[hidden]{display:none}
 .consent-text{margin:0;max-width:40rem}
+.consent-text strong,.consent-text em{color:inherit;font-weight:600}
 .consent-text a{color:var(--orange,#E77B42);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .consent-text a:hover{color:var(--offwhite,#F5F4EF);text-decoration-color:var(--orange,#E77B42)}
 .consent-actions{display:flex;gap:.5rem;flex:0 0 auto}
