@@ -320,3 +320,20 @@ section h2::before,section > h1::before{
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+
+/* ---- 7. post extras: dated notice, download card ------------------------- */
+.dated-notice{font-size:.9rem;border-left:2px solid var(--orange);background:var(--steel-tint);padding:.7rem .9rem}
+.download-card{border:1px solid var(--steel);border-radius:3px;padding:1.1rem 1.2rem;margin:1.6rem 0;max-width:36rem}
+.download-card .download-title{font-family:var(--font-head);font-weight:600;color:var(--navy);font-size:1.05rem;margin:0}
+.download-card .download-meta{font-family:var(--font-mono);font-size:.7rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--graphite);margin:.25rem 0 .9rem}
+.download-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{
+  display:inline-block;text-decoration:none;
+  font-family:var(--font-mono);font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:var(--track);
+  background:var(--orange);color:var(--navy);border:1px solid var(--orange);border-radius:3px;padding:.65rem 1.3rem;
+  transition:background-color .15s,color .15s,border-color .15s;
+}
+.btn:hover{background:var(--navy);border-color:var(--navy);color:var(--offwhite);text-decoration:none}
+.btn-ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.pdf-preview{display:block;width:100%;max-width:36rem;height:85vh;min-height:32rem;margin:0 0 1.6rem;border:1px solid var(--steel);border-radius:3px;background:var(--steel-tint)}
+@media (max-width:52rem){.pdf-preview{height:70vh;min-height:0}}
