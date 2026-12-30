@@ -1,11 +1,12 @@
 /*
- * Consent-gated Google Analytics 4.
+ * Google Analytics 4 with an opt-out notice.
  *
- * Nothing is requested from any Google analytics domain until the visitor
- * clicks "Accept analytics". The choice is stored in localStorage:
+ * Analytics loads by default. First-time visitors see a short notice with a
+ * single "Understood" button. Any element with [data-cookie-settings] opens
+ * the settings view, where analytics can be turned off (or back on).
+ * The choice is stored in localStorage:
  *   analytics-consent     -> "granted" | "denied"
  *   analytics-consent-ts  -> ISO timestamp of the choice
- * Any element with [data-cookie-settings] reopens the banner.
  */
 (function () {
   'use strict';
@@ -90,6 +91,13 @@
     loadAnalytics();
   }
 
+  function keep() {
+    // Close the settings view without changing anything; a first-time
+    // visitor who closes it has acknowledged the notice.
+    if (getChoice() === null) setChoice('granted');
+    hideBanner();
+  }
+
   function reject() {
     var wasLoaded = gaLoaded;
     setChoice('denied');
@@ -110,25 +118,49 @@
     banner = document.createElement('div');
     banner.className = 'consent-banner';
     banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', 'Analytics consent');
+    banner.setAttribute('aria-label', 'Analytics notice');
     banner.hidden = true;
-    banner.innerHTML =
-      '<p class="consent-text" id="consent-text">This site uses Google Analytics to count visits ' +
-      'only if you allow it. <a href="' + PRIVACY_URL + '">Privacy note</a></p>' +
-      '<div class="consent-actions">' +
-      '<button type="button" class="consent-btn" data-consent="granted">Accept analytics</button>' +
-      '<button type="button" class="consent-btn" data-consent="denied">Reject</button>' +
-      '</div>';
-    banner.querySelector('[data-consent="granted"]').addEventListener('click', accept);
-    banner.querySelector('[data-consent="denied"]').addEventListener('click', reject);
     // First in the DOM so keyboard and screen-reader users reach it first,
     // while it is shown fixed at the bottom of the viewport.
     document.body.insertBefore(banner, document.body.firstChild);
     window.addEventListener('resize', syncBodyPadding);
   }
 
-  function showBanner(focus) {
+  function button(label, primary, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'consent-btn' + (primary ? ' consent-btn--primary' : '');
+    b.textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function render(mode) {
+    var privacy = ' <a href="' + PRIVACY_URL + '#analytics">Privacy note</a>';
+    var text, buttons;
+    if (mode === 'notice') {
+      text = 'Hi, thanks for stopping by! I use Google Analytics to see which pages ' +
+        'people enjoy, which helps me improve the site. No ads, no selling data. ' +
+        'You can turn it off anytime under <em>Cookie settings</em> at the bottom of the page.' +
+        privacy;
+      buttons = [button('Understood', true, accept)];
+    } else if (getChoice() === 'denied') {
+      text = 'Analytics is currently <strong>off</strong>. If you turn it back on, ' +
+        'it helps me see what people read so I can keep improving the site.' + privacy;
+      buttons = [button('Turn back on', true, accept), button('Keep off', false, hideBanner)];
+    } else {
+      text = 'Analytics is currently <strong>on</strong>. It helps me see which pages ' +
+        'people enjoy so I can keep improving the site. No ads, no selling data.' + privacy;
+      buttons = [button('Keep on', true, keep), button('Turn off', false, reject)];
+    }
+    banner.innerHTML = '<p class="consent-text">' + text + '</p><div class="consent-actions"></div>';
+    var actions = banner.querySelector('.consent-actions');
+    buttons.forEach(function (b) { actions.appendChild(b); });
+  }
+
+  function showBanner(mode, focus) {
     if (!banner) buildBanner();
+    render(mode);
     banner.hidden = false;
     syncBodyPadding();
     if (focus) banner.querySelector('.consent-btn').focus();
@@ -136,20 +168,20 @@
 
   function init() {
     var choice = getChoice();
-    if (choice === null) showBanner(false);
+    if (choice === null) showBanner('notice', false);
 
     var links = document.querySelectorAll('[data-cookie-settings]');
     Array.prototype.forEach.call(links, function (el) {
       el.addEventListener('click', function (ev) {
         ev.preventDefault();
         opener = el;
-        showBanner(true);
+        showBanner('settings', true);
       });
     });
   }
 
-  // Load analytics as early as possible for returning visitors who accepted.
-  if (getChoice() === 'granted') loadAnalytics();
+  // Analytics is on unless the visitor has turned it off.
+  if (getChoice() !== 'denied') loadAnalytics();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

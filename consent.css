@@ -1,5 +1,5 @@
 /* Analytics consent banner (see consent.js). Navy bar, off-white text;
-   "Accept analytics" orange filled, "Reject" off-white outline.
+   Primary button orange filled, secondary off-white outline.
    Brand tokens come from site.css; fallbacks keep it usable on its own.
    Footer links (Privacy / Cookie settings) are styled in site.css. */
 .consent-banner{
@@ -11,7 +11,7 @@
   font-size:.88rem;line-height:1.5;
 }
 .consent-banner[hidden]{display:none}
-.consent-text{margin:0;max-width:34rem}
+.consent-text{margin:0;max-width:40rem}
 .consent-text a{color:var(--orange,#E77B42);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .consent-text a:hover{color:var(--offwhite,#F5F4EF);text-decoration-color:var(--orange,#E77B42)}
 .consent-actions{display:flex;gap:.5rem;flex:0 0 auto}
@@ -25,8 +25,8 @@
   transition:background-color .15s,color .15s,border-color .15s;
 }
 .consent-btn:hover{border-color:var(--orange,#E77B42);color:var(--orange,#E77B42)}
-.consent-btn[data-consent="granted"]{background:var(--orange,#E77B42);border-color:var(--orange,#E77B42);color:var(--navy,#172A3A)}
-.consent-btn[data-consent="granted"]:hover{background:var(--offwhite,#F5F4EF);border-color:var(--offwhite,#F5F4EF);color:var(--navy,#172A3A)}
+.consent-btn--primary{background:var(--orange,#E77B42);border-color:var(--orange,#E77B42);color:var(--navy,#172A3A)}
+.consent-btn--primary:hover{background:var(--offwhite,#F5F4EF);border-color:var(--offwhite,#F5F4EF);color:var(--navy,#172A3A)}
 .consent-btn:focus-visible{outline:2px solid var(--orange,#E77B42);outline-offset:2px}
 
 @media (max-width:30rem){
