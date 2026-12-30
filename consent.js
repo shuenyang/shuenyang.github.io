@@ -15,12 +15,6 @@
   var KEY = 'analytics-consent';
   var KEY_TS = 'analytics-consent-ts';
 
-  // Resolve privacy.html relative to this script, so the banner link works
-  // from sub-folders (posts/) and from 404.html at any path.
-  var script = document.currentScript;
-  var base = script && script.src ? script.src : location.href;
-  var PRIVACY_URL = new URL('privacy.html', base).href;
-
   var banner = null;
   var opener = null;
   var gaLoaded = false;
@@ -136,21 +130,19 @@
   }
 
   function render(mode) {
-    var privacy = ' <a href="' + PRIVACY_URL + '#analytics">Privacy note</a>';
     var text, buttons;
     if (mode === 'notice') {
       text = 'Hi, thanks for stopping by! I use Google Analytics to see which pages ' +
         'people enjoy, which helps me improve the site. No ads, no selling data. ' +
-        'You can turn it off anytime under <em>Cookie settings</em> at the bottom of the page.' +
-        privacy;
+        'You can turn it off anytime under <em>Cookie settings</em> at the bottom of the page.';
       buttons = [button('Understood', true, accept)];
     } else if (getChoice() === 'denied') {
       text = 'Analytics is currently <strong>off</strong>. If you turn it back on, ' +
-        'it helps me see what people read so I can keep improving the site.' + privacy;
+        'it helps me see what people read so I can keep improving the site.';
       buttons = [button('Turn back on', true, accept), button('Keep off', false, hideBanner)];
     } else {
       text = 'Analytics is currently <strong>on</strong>. It helps me see which pages ' +
-        'people enjoy so I can keep improving the site. No ads, no selling data.' + privacy;
+        'people enjoy so I can keep improving the site. No ads, no selling data.';
       buttons = [button('Keep on', true, keep), button('Turn off', false, reject)];
     }
     banner.innerHTML = '<p class="consent-text">' + text + '</p><div class="consent-actions"></div>';
